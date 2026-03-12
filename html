@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Learning</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f6f9}
+header{background:#1f2937;color:white;padding:20px;text-align:center}
+section{padding:20px;margin:20px;background:white;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+button{padding:10px 15px;margin-top:10px;border:none;border-radius:6px;background:#2563eb;color:white;cursor:pointer}
+.quiz-question{margin-bottom:15px}
+.correct{color:green}
+.wrong{color:red}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Cybersecurity Basics</h1>
+<p>Learn about threats, vulnerabilities, and protection methods</p>
+</header>
+
+<section>
+<h2>Threats to a Computer or Network</h2>
+<p><b>Malware:</b> Malicious software that secretly enters a system and damages it. It often hides and may cause the computer to slow down.</p>
+<p><b>Phishing:</b> Fake emails, messages, or websites pretending to be real companies to steal information like passwords or credit card numbers.</p>
+<p><b>Denial of Service (DoS):</b> An attack where hackers overload a system so real users cannot access services.</p>
+</section>
+
+<section>
+<h2>Identifying Vulnerabilities</h2>
+<p>Weak passwords, outdated software, suspicious emails, unsafe links, and giving untrusted apps access to personal data can create vulnerabilities that attackers exploit.</p>
+</section>
+
+<section>
+<h2>Preventing Threats</h2>
+<p>Use firewalls, encryption, strong passwords, regular updates, and avoid suspicious emails or links.</p>
+</section>
+
+<section>
+<h2>Protecting Software Systems</h2>
+<p>Keep software updated, limit access using the Principle of Least Privilege, and enable multi-factor authentication.</p>
+</section>
+
+<section>
+<h2>Quiz</h2>
+<div id="quiz"></div>
+<button onclick="checkAnswers()">Submit Answers</button>
+<p id="result"></p>
+</section>
+
+<script>
+const quizData=[
+{q:"What type of attack tries to steal passwords using fake emails?",a:["Malware","Phishing","Firewall","Encryption"],correct:1},
+{q:"What does a firewall do?",a:["Blocks suspicious traffic","Deletes files","Creates viruses","Steals data"],correct:0},
+{q:"Which is an example of malware effect?",a:["Faster computer","System slowdown","Better internet","More storage"],correct:1},
+{q:"What does DoS attack do?",a:["Improves speed","Blocks users from services","Encrypts files","Creates backups"],correct:1},
+{q:"What security method adds a second login step?",a:["Firewall","Encryption","Multi-factor authentication","Phishing"],correct:2},
+
+{q:"Malware can secretly damage systems.",tf:true},
+{q:"Phishing emails are always easy to identify.",tf:false},
+{q:"Updating software can help prevent attacks.",tf:true},
+{q:"Weak passwords increase security.",tf:false},
+{q:"Encryption makes stolen data harder to read.",tf:true}
+];
+
+const quiz=document.getElementById('quiz');
+quizData.forEach((item,i)=>{
+const div=document.createElement('div');
+div.classList.add('quiz-question');
+
+let html=`<p>${i+1}. ${item.q}</p>`;
+
+if(item.tf!==undefined){
+html+=`<label><input type="radio" name="q${i}" value="true"> True</label>
+<label><input type="radio" name="q${i}" value="false"> False</label>`;
+}else{
+item.a.forEach((opt,j)=>{
+html+=`<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label><br>`;
+});
+}
+
+div.innerHTML=html;
+quiz.appendChild(div);
+});
+
+function checkAnswers(){
+let score=0;
+quizData.forEach((item,i)=>{
+const ans=document.querySelector(`input[name="q${i}"]:checked`);
+if(!ans)return;
+if(item.tf!==undefined){
+if(ans.value==item.tf.toString())score++;
+}else{
+if(parseInt(ans.value)===item.correct)score++;
+}
+});
+document.getElementById('result').textContent="Score: "+score+" / 10";
+}
+</script>
+
+</body>
+</html>
